@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What's Your Practice Personality? | Dental Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================
+     CSS VARIABLES & RESET
+  ============================================ */
+  :root {
+    --navy:       #002955;
+    --green:      #00AB63;
+    --green-light:#D9FFE8;
+    --blue-light: #CCEEFF;
+    --blue:       #0060C6;
+    --neutral-bg: #F2F3F5;
+    --white:      #ffffff;
+    --text:       #002955;
+    --text-body:  #1a3a5c;
+    --orange:     #FA5B00;
+    --transition: 0.35s cubic-bezier(.4,0,.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Red Hat Text', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ============================================
+     GLOBAL TYPOGRAPHY
+  ============================================ */
+  h1, h2, h3, h4 {
+    font-family: 'Red Hat Text', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  /* ============================================
+     HERO / INTRO SECTION
+  ============================================ */
+  #intro {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Flowing line decoration */
+  #intro::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -200px;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,171,99,0.18);
+    pointer-events: none;
+  }
+  #intro::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; right: -150px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,96,198,0.18);
+    pointer-events: none;
+  }
+
+  .di-logo-lockup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .di-logo-img {
+    height: 44px;
+    width: auto;
+    /* Logo is dark, invert to white for navy background */
+    filter: brightness(0) invert(1);
+  }
+
+  .di-dot {
+    width: 36px; height: 36px;
+    background: var(--navy);
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    flex-shrink: 0;
+  }
+
+  .di-wordmark {
+    display: flex; flex-direction: column;
+    text-align: left;
+  }
+  .di-wordmark span:first-child {
+    font-size: 13px; font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+  }
+  .di-wordmark span:last-child {
+    font-size: 20px; font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    text-transform: lowercase;
+  }
+
+  .intro-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 20px;
+    animation: fadeDown 0.7s 0.1s ease both;
+  }
+
+  .intro-headline {
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    animation: fadeDown 0.7s 0.2s ease both;
+    max-width: 900px;
+  }
+
+  .intro-headline em {
+    font-style: normal;
+    color: var(--green);
+  }
+
+  .intro-sub {
+    font-size: 18px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.6;
+    max-width: 560px;
+    margin-bottom: 48px;
+    animation: fadeDown 0.7s 0.3s ease both;
+  }
+
+  .persona-preview {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 52px;
+    animation: fadeDown 0.7s 0.4s ease both;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .persona-chip {
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .chip-suave  { background: rgba(0,96,198,0.2); color: #7AB8FF; border: 1px solid rgba(0,96,198,0.35); }
+  .chip-saucy  { background: rgba(0,171,99,0.2); color: #4FE6A2; border: 1px solid rgba(0,171,99,0.35); }
+  .chip-sparky { background: rgba(250,91,0,0.2);  color: #FF9A63; border: 1px solid rgba(250,91,0,0.35); }
+  .chip-vibes  { background: rgba(250,193,82,0.2);color: #FFDA8A; border: 1px solid rgba(250,193,82,0.35); }
+
+  .btn-start {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green);
+    color: var(--white);
+    font-family: 'Red Hat Text', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 18px 44px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    animation: fadeDown 0.7s 0.5s ease both;
+    box-shadow: 0 0 0 0 rgba(0,171,99,0.4);
+  }
+  .btn-start:hover {
+    transform: translateY(-3px);
+    background: #00c975;
+    box-shadow: 0 8px 32px rgba(0,171,99,0.38);
+  }
+  .btn-start:active { transform: translateY(0); }
+
+  .btn-arrow {
+    font-size: 18px;
+    transition: transform var(--transition);
+  }
+  .btn-start:hover .btn-arrow { transform: translateX(4px); }
+
+  .intro-note {
+    margin-top: 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    animation: fadeDown 0.7s 0.6s ease both;
+  }
+
+  /* ============================================
+     QUIZ SECTION
+  ============================================ */
+  #quiz {
+    display: none;
+    min-height: 100vh;
+    background: var(--neutral-bg);
+    padding: 0 0 80px;
+  }
+
+  .quiz-header {
+    background: var(--navy);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .quiz-header-logo {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .quiz-header-logo .di-dot { width: 36px; height: 36px; font-size: 11px; border-width: 2px; }
+  .quiz-header-logo span { color: var(--white); font-size: 15px; font-weight: 700; }
+
+  .quiz-progress-wrap {
+    flex: 1;
+    max-width: 340px;
+    margin: 0 24px;
+  }
+
+  .quiz-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 6px;
+  }
+
+  .quiz-progress-bar-bg {
+    height: 4px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .quiz-progress-bar-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+
+  .quiz-q-count {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    white-space: nowrap;
+  }
+
+  .quiz-body {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .question-card {
+    display: none;
+    animation: slideInUp 0.45s cubic-bezier(.4,0,.2,1) both;
+  }
+  .question-card.active { display: block; }
+
+  .question-number {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+    margin-top: 52px;
+  }
+
+  .question-text {
+    font-size: clamp(26px, 4.5vw, 42px);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 36px;
+    max-width: 640px;
+  }
+
+  .answers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .answers-grid { grid-template-columns: 1fr; }
+  }
+
+  .answer-btn {
+    background: var(--white);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 22px 24px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Red Hat Text', sans-serif;
+    transition: all var(--transition);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,41,85,0.07);
+  }
+
+  .answer-btn:hover {
+    border-color: var(--green);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,171,99,0.16);
+  }
+
+  .answer-btn.selected {
+    border-color: var(--green);
+    background: var(--green-light);
+    box-shadow: 0 4px 20px rgba(0,171,99,0.22);
+  }
+
+  .answer-letter {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--neutral-bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    flex-shrink: 0;
+    transition: all var(--transition);
+  }
+
+  .answer-btn:hover .answer-letter,
+  .answer-btn.selected .answer-letter {
+    background: var(--green);
+    color: var(--white);
+  }
+
+  .answer-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-body);
+    line-height: 1.5;
+  }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 36px;
+    max-width: 780px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 24px;
+  }
+
+  .btn-back {
+    background: transparent;
+    border: 2px solid rgba(0,41,85,0.18);
+    border-radius: 100px;
+    padding: 12px 28px;
+    font-family: 'Red Hat Text', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all var(--transition);
+    opacity: 0.7;
+  }
+  .btn-back:hover { opacity: 1; border-color: var(--navy); }
+  .btn-back:disabled { opacity: 0.2; pointer-events: none; }
+
+  .btn-next {
+    background: var(--navy);
+    border: none;
+    border-radius: 100px;
+    padding: 14px 36px;
+    font-family: 'Red Hat Text', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    cursor: pointer;
+    transition: all var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .btn-next.enabled {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .btn-next.enabled:hover {
+    background: var(--green);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,171,99,0.28);
+  }
+
+  /* ============================================
+     RESULTS SECTION
+  ============================================ */
+  #results {
+    display: none;
+    min-height: 100vh;
+  }
+
+  .results-hero {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .results-hero-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .results-hero-left {
+    flex: 0 0 300px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .results-hero-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+  }
+
+  @media (max-width: 700px) {
+    .results-hero { flex-direction: column; padding: 60px 24px 0; }
+    .results-hero-inner { flex-direction: column; gap: 0; }
+    .results-hero-left { flex: none; width: 200px; }
+    .result-hero-img { width: 200px !important; }
+    .results-hero-right { padding: 24px 0 48px; text-align: center; align-items: center; }
+  }
+
+  /* Persona-specific hero backgrounds */
+  .results-hero.suave-bg  { background: var(--navy); }
+  .results-hero.saucy-bg  { background: #0B301A; }
+  .results-hero.sparky-bg { background: #2a1200; }
+  .results-hero.vibes-bg  { background: #1a1000; }
+
+  .results-hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .suave-bg::before  { background: radial-gradient(circle, var(--blue) 0%, transparent 70%); }
+  .saucy-bg::before  { background: radial-gradient(circle, var(--green) 0%, transparent 70%); }
+  .sparky-bg::before { background: radial-gradient(circle, var(--orange) 0%, transparent 70%); }
+  .vibes-bg::before  { background: radial-gradient(circle, #FAC152 0%, transparent 70%); }
+
+  .result-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.65;
+    color: var(--white);
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .result-persona-name {
+    font-size: clamp(72px, 14vw, 160px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    margin-bottom: 8px;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+  .suave-color  { color: #0060C6; }
+  .saucy-color  { color: #00AB63; }
+  .sparky-color { color: #FA5B00; }
+  .vibes-color  { color: #FAC152; }
+
+  .result-hero-img {
+    width: 300px;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    object-position: bottom center;
+    display: block;
+    animation: fadeDown 0.6s 0.2s ease both;
+    filter: drop-shadow(0 16px 40px rgba(0,0,0,0.3));
+  }
+
+  .result-tagline {
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+    max-width: 640px;
+    line-height: 1.5;
+    animation: fadeDown 0.6s 0.35s ease both;
+  }
+
+  /* Results Content */
+  .results-content {
+    background: var(--white);
+    padding: 80px 24px;
+  }
+
+  .results-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .results-section-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+
+  .results-section-title {
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .results-desc {
+    font-size: 17px;
+    font-weight: 400;
+    color: #334d6e;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  /* Energy & Blind Spot */
+  .traits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 72px;
+  }
+  @media (max-width: 600px) { .traits-grid { grid-template-columns: 1fr; } }
+
+  .trait-card {
+    background: var(--neutral-bg);
+    border-radius: 20px;
+    padding: 28px 28px;
+  }
+
+  .trait-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+
+  .trait-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .trait-text {
+    font-size: 15px;
+    color: #445f7a;
+    line-height: 1.65;
+  }
+
+  /* DI Features */
+  .features-heading {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+
+  .features-title {
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 72px;
+  }
+
+  .feature-card {
+    background: var(--white);
+    border: 2px solid var(--neutral-bg);
+    border-radius: 20px;
+    padding: 28px 32px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: all var(--transition);
+  }
+  .feature-card:hover {
+    border-color: var(--green);
+    box-shadow: 0 8px 32px rgba(0,171,99,0.12);
+    transform: translateY(-2px);
+  }
+
+  .feature-icon {
+    width: 48px; height: 48px;
+    background: var(--green-light);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .feature-body {}
+
+  .feature-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .feature-desc {
+    font-size: 15px;
+    color: #445f7a;
+    line-height: 1.65;
+  }
+
+  /* ============================================
+     CTA SECTION
+  ============================================ */
+  .cta-section {
+    background: var(--navy);
+    border-radius: 28px;
+    padding: 64px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  @media (max-width: 600px) { .cta-section { padding: 48px 28px; } }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -150px; right: -150px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,171,99,0.2);
+    pointer-events: none;
+  }
+
+  .cta-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 20px;
+  }
+
+  .cta-title {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    line-height: 1.05;
+  }
+
+  .cta-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green);
+    color: var(--white);
+    font-family: 'Red Hat Text', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 18px 44px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all var(--transition);
+    box-shadow: 0 0 0 0 rgba(0,171,99,0.3);
+  }
+  .btn-cta:hover {
+    background: #00c975;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(0,171,99,0.42);
+  }
+
+  .cta-retake {
+    margin-top: 20px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.38);
+    cursor: pointer;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    font-family: 'Red Hat Text', sans-serif;
+    transition: color var(--transition);
+  }
+  .cta-retake:hover { color: rgba(255,255,255,0.65); }
+
+  /* ============================================
+     ANIMATIONS
+  ============================================ */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideInUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.88); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .results-hero .result-persona-name,
+  .results-hero .result-tagline,
+  .results-hero .result-eyebrow { animation-play-state: paused; }
+
+  .results-hero.animate .result-persona-name,
+  .results-hero.animate .result-tagline,
+  .results-hero.animate .result-eyebrow { animation-play-state: running; }
+
+
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     INTRO SECTION
+============================================ -->
+<section id="intro">
+  <div class="di-logo-lockup">
+    <img class="di-logo-img" src="https://4394269.fs1.hubspotusercontent-na1.net/hubfs/4394269/di%20logo%20dark.png" alt="Dental Intelligence" />
+  </div>
+
+  <p class="intro-eyebrow">Practice Personality Quiz</p>
+  <h1 class="intro-headline">What's your practice <em>personality?</em></h1>
+  <p class="intro-sub">8 questions. 4 personalities. Find out which practice archetype you are — and how Dental Intelligence helps you thrive.</p>
+
+  <div class="persona-preview">
+    <span class="persona-chip chip-suave">😎 Suave</span>
+    <span class="persona-chip chip-saucy">💪 Saucy</span>
+    <span class="persona-chip chip-sparky">⚡ Sparky</span>
+    <span class="persona-chip chip-vibes">✨ Vibes</span>
+  </div>
+
+  <button class="btn-start" onclick="startQuiz()">
+    Take the Quiz
+    <span class="btn-arrow">→</span>
+  </button>
+  <p class="intro-note">Takes about 2 minutes</p>
+
+</section>
+
+<!-- ============================================
+     QUIZ SECTION
+============================================ -->
+<section id="quiz">
+  <header class="quiz-header">
+    <div class="quiz-header-logo">
+      <img src="https://4394269.fs1.hubspotusercontent-na1.net/hubfs/4394269/di%20logo%20dark.png" alt="Dental Intelligence" style="height:32px;width:auto;filter:brightness(0) invert(1);" />
+    </div>
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-label">
+        <span>Progress</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="quiz-progress-bar-bg">
+        <div class="quiz-progress-bar-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="quiz-q-count" id="q-count">1 / 10</div>
+  </header>
+
+  <div class="quiz-body" id="quiz-body">
+    <!-- Questions injected by JS -->
+  </div>
+
+  <div class="quiz-nav">
+    <button class="btn-back" id="btn-back" disabled onclick="prevQuestion()">← Back</button>
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()">Next <span>→</span></button>
+  </div>
+</section>
+
+<!-- ============================================
+     RESULTS SECTION
+============================================ -->
+<section id="results">
+  <div class="results-hero" id="results-hero">
+    <div class="results-hero-inner">
+      <div class="results-hero-left">
+        <img class="result-hero-img" id="result-hero-img" src="" alt="" />
+      </div>
+      <div class="results-hero-right">
+        <p class="result-eyebrow">Your Practice Personality Is</p>
+        <div class="result-persona-name" id="result-name"></div>
+        <p class="result-tagline" id="result-tagline"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="results-content">
+    <div class="results-inner">
+      <p class="results-section-label">About You</p>
+      <h2 class="results-section-title" id="result-section-title"></h2>
+      <p class="results-desc" id="result-desc"></p>
+
+      <div class="traits-grid">
+        <div class="trait-card">
+          <p class="trait-label">Core Energy</p>
+          <p class="trait-title" id="trait-energy-title"></p>
+          <p class="trait-text" id="trait-energy"></p>
+        </div>
+        <div class="trait-card">
+          <p class="trait-label">Blind Spot</p>
+          <p class="trait-title" id="trait-blind-title"></p>
+          <p class="trait-text" id="trait-blind"></p>
+        </div>
+      </div>
+
+      <p class="features-heading">How DI Helps You</p>
+      <h3 class="features-title" id="features-title"></h3>
+      <div class="features-grid" id="features-grid">
+        <!-- Feature cards injected by JS -->
+      </div>
+
+      <div class="cta-section">
+        <p class="cta-eyebrow">Ready to Level Up?</p>
+        <h3 class="cta-title" id="cta-title"></h3>
+        <p class="cta-sub" id="cta-sub"></p>
+        <a href="https://www.dentalintel.com/demo" target="_blank" class="btn-cta">
+          Meet a Practice Performance Specialist →
+        </a>
+        <br/>
+        <button class="cta-retake" onclick="retakeQuiz()">Retake the quiz</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ============================================
+   QUIZ DATA
+============================================ */
+const questions = [
+  {
+    text: "Your ideal weekend plans are:",
+    answers: [
+      { text: "Hosting friends for a cozy game night", persona: "Saucy" },
+      { text: "Exploring a new city or hitting a hiking trail", persona: "Vibes" },
+      { text: "Curling up with a good book or movie", persona: "Suave" },
+      { text: "Trying a new hobby or learning something hands-on", persona: "Sparky" }
+    ]
+  },
+  {
+    text: "When your friends need advice, you:",
+    answers: [
+      { text: "Listen first, then give thoughtful guidance", persona: "Saucy" },
+      { text: "Offer practical solutions and step-by-step help", persona: "Suave" },
+      { text: "Give moral support and cheer them on", persona: "Sparky" },
+      { text: "Inspire them with ideas they hadn't thought of", persona: "Vibes" }
+    ]
+  },
+  {
+    text: "Your coffee order says a lot about you. You usually order:",
+    answers: [
+      { text: "Classic black coffee or tea — no frills", persona: "Suave" },
+      { text: "Something adventurous or seasonal", persona: "Sparky" },
+      { text: "Sweet, comforting latte or hot chocolate", persona: "Saucy" },
+      { text: "A unique, customized drink that matches your mood", persona: "Vibes" }
+    ]
+  },
+  {
+    text: "How do you react when the schedule goes completely haywire?",
+    answers: [
+      { text: "Stay calm and reorganize the plan", persona: "Suave" },
+      { text: "Roll with it and make the best of it", persona: "Sparky" },
+      { text: "Keep everyone motivated and laughing", persona: "Vibes" },
+      { text: "Find a creative workaround and own the recovery", persona: "Sparky" }
+    ]
+  },
+  {
+    text: "Your workspace says:",
+    answers: [
+      { text: "Organized — everything has its place", persona: "Saucy" },
+      { text: "A mix of neat and creative chaos", persona: "Sparky" },
+      { text: "Full of fun decorations and positive vibes", persona: "Vibes" },
+      { text: "Tools and gadgets ready for any project", persona: "Suave" }
+    ]
+  },
+  {
+    text: "Your friends would describe you as:",
+    answers: [
+      { text: "The rock — dependable and steady", persona: "Saucy" },
+      { text: "The explorer — curious and adventurous", persona: "Suave" },
+      { text: "The cheerleader — upbeat and encouraging", persona: "Vibes" },
+      { text: "The innovator — creative and inspiring", persona: "Sparky" }
+    ]
+  },
+  {
+    text: "Your favorite type of movie or TV show is:",
+    answers: [
+      { text: "Heartwarming drama or classic romance", persona: "Saucy" },
+      { text: "Adventure or travel documentaries", persona: "Sparky" },
+      { text: "Comedy that makes everyone laugh", persona: "Vibes" },
+      { text: "Sci-fi, fantasy, or something imaginative", persona: "Suave" }
+    ]
+  },
+  {
+    text: "Your personal motto could be:",
+    answers: [
+      { text: "\"Steady hands, happy hearts.\"", persona: "Suave" },
+      { text: "\"Life's an adventure — take the leap.\"", persona: "Sparky" },
+      { text: "\"Spread joy wherever you go.\"", persona: "Vibes" },
+      { text: "\"Creativity is the answer to everything.\"", persona: "Saucy" }
+    ]
+  }
+];
+
+/* ============================================
+   PERSONA DATA
+============================================ */
+const personas = {
+  Suave: {
+    image: "https://4394269.fs1.hubspotusercontent-na1.net/hubfs/4394269/Suave%20%E2%80%93%20The%20Doctor.png",
+
+    tagline: "Confident. Controlled. Effortless. You walk in knowing exactly what the day holds.",
+    heroClass: "suave-bg",
+    nameColor: "suave-color",
+    sectionTitle: "You run a tight ship — and you make it look easy.",
+    desc: "You're composed under pressure, data-driven, and never rattled. You lead with clarity and measurable progress. Your team trusts you to have the answers, and you usually do. The only risk? Sometimes the human side of the practice slips through the cracks while you're focused on the numbers.",
+    energyTitle: "Confident & Calculated",
+    energy: "Clear goals. Measurable progress. Efficient decisions. Staying ahead of problems. Looking good to peers.",
+    blindTitle: "Can Seem Detached",
+    blind: "You can miss the emotional cues of your team. The polished exterior sometimes hides the human moments happening around you.",
+    featuresTitle: "DI tools built for how you lead.",
+    features: [
+      { icon: "📊", name: "Scorecards", desc: "Get instant visibility into production, case acceptance, and performance trends. You don't rely on instinct — you lead with measurable progress. Clear targets. Clear outcomes. No surprises at month-end." },
+      { icon: "📱", name: "Mobile App", desc: "Surface daily production gaps, unscheduled treatment, and opportunities as you head into the office. Walk into the day with a plan — not a reaction." },
+      { icon: "📋", name: "Treatment Plans", desc: "Present structured, digital treatment plans that show patients their recommended care, costs, and next steps in an organized way that builds trust and improves case acceptance." }
+    ],
+    ctaTitle: "See what DI looks like in a practice like yours.",
+    ctaSub: "Talk to a Practice Performance Specialist who can show you exactly how DI supports practices that lead with data and demand excellence."
+  },
+  Saucy: {
+    image: "https://4394269.fs1.hubspotusercontent-na1.net/hubfs/4394269/Saucy%20-%20The%20Office%20Manager.png",
+
+    tagline: "Direct. Protective. Fiercely competent. If something's off, you already know.",
+    heroClass: "saucy-bg",
+    nameColor: "saucy-color",
+    sectionTitle: "You are the engine that makes everything run.",
+    desc: "You're the accountability anchor of your practice. Sassy, direct, and fiercely protective of your team and your systems. Production goals get hit. Nobody gets away with sloppy work. You're fielding five issues at once and somehow keeping the day running like clockwork. Organized fire.",
+    energyTitle: "Structured & Accountable",
+    energy: "Accountability, team performance, schedule control, hitting production targets, and holding the line on standards.",
+    blindTitle: "Takes on Too Much",
+    blind: "You take too much on yourself. Trying to fix everything can lead to burnout. You need systems that carry the weight alongside you.",
+    featuresTitle: "DI tools that match your pace and protect your standards.",
+    features: [
+      { icon: "🌅", name: "Morning Huddle", desc: "See exactly where the schedule stands, what needs attention, and how the team should prioritize the day. You walk in ready — not deciding on the fly." },
+      { icon: "💰", name: "Collections Board", desc: "Keep receivables transparent and manageable. Spot aging balances early and prevent cash flow issues before they escalate." },
+      { icon: "✅", name: "Team Tasks", desc: "Assign and track action items across the team. No more 'I thought someone handled it.' Clear ownership. Clear follow-through." }
+    ],
+    ctaTitle: "Let's show you what DI does for someone like you.",
+    ctaSub: "A Practice Performance Specialist can walk you through exactly how DI reduces your load and raises the standard — without more work on your end."
+  },
+  Sparky: {
+    image: "https://4394269.fs1.hubspotusercontent-na1.net/hubfs/4394269/Sparky%20%E2%80%93%20The%20Hygienist.png",
+
+    tagline: "High-energy. Slightly chaotic. Somehow gets it all done.",
+    heroClass: "sparky-bg",
+    nameColor: "sparky-color",
+    sectionTitle: "You keep the whole practice moving.",
+    desc: "Pure motion. High-energy, bouncing between rooms with three conversations happening at once. You might be a caffeinated squirrel — but every patient leaves happy and every note gets done. You're crushing throughput and keeping momentum high. The practice would stall without you.",
+    energyTitle: "High-Speed & High-Energy",
+    energy: "Throughput, patient connection, momentum, and avoiding unnecessary slowdowns. You thrive in motion.",
+    blindTitle: "Details Can Slip",
+    blind: "When you're moving this fast, follow-through isn't always systematic. Details fall through the cracks and it's not always intentional.",
+    featuresTitle: "DI tools that keep up with you.",
+    features: [
+      { icon: "📍", name: "LiveOps", desc: "Stay connected to exactly where every patient is in the office — who's checked in, who's waiting, who's behind, and what's needed next. Operate with real-time visibility instead of pure adrenaline." },
+      { icon: "🔔", name: "Follow Ups", desc: "Automatically track unscheduled treatment and overdue patients. You don't have to remember every detail — the system protects what momentum might miss and creates a to-do list to finish up." },
+      { icon: "🔍", name: "Patient Finder", desc: "Identify patients who are overdue, unscheduled, or falling through the cracks. Instead of guessing, get a targeted list — making follow-through easier and more intentional." }
+    ],
+    ctaTitle: "See DI in action for someone who's always moving.",
+    ctaSub: "A Practice Performance Specialist can show you how DI becomes your co-pilot — covering your blindspots while you keep the momentum high."
+  },
+  Vibes: {
+    image: "https://4394269.fs1.hubspotusercontent-na1.net/hubfs/4394269/Vibes%20%E2%80%93%20The%20Front%20Office.png",
+
+    tagline: "Magnetic. Relational. You keep morale high even when the schedule is a mess.",
+    heroClass: "vibes-bg",
+    nameColor: "vibes-color",
+    sectionTitle: "You're the heartbeat of the patient experience.",
+    desc: "You're the culture carrier. Young, fun, and magnetic — maybe not the most punctual, but everyone secretly hopes you're working the front desk that day. You know everyone's name, have the coffee order memorized, and keep morale high even when the schedule is chaos. Big energy. Smooth talker. The perfect GIF, every time.",
+    energyTitle: "Magnetic & Relational",
+    energy: "Patient experience, smooth check-in and check-out, clear next steps, positive energy, and keeping everyone smiling.",
+    blindTitle: "Time & Urgency",
+    blind: "Time management and urgency can slip. Financial conversations feel awkward. When the vibe is the priority, the metrics sometimes aren't.",
+    featuresTitle: "DI tools that give your personality a superpower.",
+    features: [
+      { icon: "✉️", name: "Email Marketing", desc: "Create beautiful, engaging emails without needing design skills or extra tools. Templates are easy to customize, fun to personalize, and simple to send — keeping the practice top-of-mind with patients." },
+      { icon: "📅", name: "Online Scheduling", desc: "Let patients book easily without back-and-forth calls. The schedule fills while you focus on creating a great experience at the desk." },
+      { icon: "⚡", name: "Quick Fill", desc: "Identify last-minute openings and surface patients who are ready to move up. You get to save the day — with data backing you up." }
+    ],
+    ctaTitle: "See what DI looks like for someone like you.",
+    ctaSub: "A Practice Performance Specialist can show you how DI handles the heavy lifting — so you can keep doing what you do best."
+  }
+};
+
+/* ============================================
+   QUIZ STATE
+============================================ */
+let currentQ = 0;
+let answers = new Array(questions.length).fill(null);
+
+/* ============================================
+   INIT
+============================================ */
+function buildQuiz() {
+  const body = document.getElementById('quiz-body');
+  body.innerHTML = '';
+  questions.forEach((q, qi) => {
+    const letters = ['A','B','C','D'];
+    const card = document.createElement('div');
+    card.className = 'question-card' + (qi === 0 ? ' active' : '');
+    card.id = 'q-' + qi;
+    card.innerHTML = `
+      <p class="question-number">Question ${qi + 1} of ${questions.length}</p>
+      <h2 class="question-text">${q.text}</h2>
+      <div class="answers-grid">
+        ${q.answers.map((a, ai) => `
+          <button class="answer-btn" data-q="${qi}" data-a="${ai}" onclick="selectAnswer(${qi},${ai})">
+            <span class="answer-letter">${letters[ai]}</span>
+            <span class="answer-text">${a.text}</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    body.appendChild(card);
+  });
+}
+
+function startQuiz() {
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  buildQuiz();
+  updateProgress();
+  window.scrollTo(0,0);
+}
+
+/* ============================================
+   NAVIGATION
+============================================ */
+function selectAnswer(qi, ai) {
+  answers[qi] = ai;
+  // Update UI
+  document.querySelectorAll(`[data-q="${qi}"]`).forEach(btn => btn.classList.remove('selected'));
+  document.querySelector(`[data-q="${qi}"][data-a="${ai}"]`).classList.add('selected');
+  // Enable next
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.classList.add('enabled');
+  if (qi === questions.length - 1) {
+    nextBtn.innerHTML = 'See My Results ✨';
+  }
+}
+
+function nextQuestion() {
+  if (answers[currentQ] === null) return;
+  if (currentQ === questions.length - 1) {
+    showResults();
+    return;
+  }
+  document.getElementById('q-' + currentQ).classList.remove('active');
+  currentQ++;
+  document.getElementById('q-' + currentQ).classList.remove('active');
+  void document.getElementById('q-' + currentQ).offsetWidth;
+  document.getElementById('q-' + currentQ).classList.add('active');
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+
+function prevQuestion() {
+  if (currentQ === 0) return;
+  document.getElementById('q-' + currentQ).classList.remove('active');
+  currentQ--;
+  document.getElementById('q-' + currentQ).classList.remove('active');
+  void document.getElementById('q-' + currentQ).offsetWidth;
+  document.getElementById('q-' + currentQ).classList.add('active');
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+
+function updateProgress() {
+  const pct = Math.round((currentQ / questions.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('q-count').textContent = (currentQ + 1) + ' / ' + questions.length;
+  // Back button
+  document.getElementById('btn-back').disabled = currentQ === 0;
+  // Next button state
+  const nextBtn = document.getElementById('btn-next');
+  if (answers[currentQ] !== null) {
+    nextBtn.classList.add('enabled');
+  } else {
+    nextBtn.classList.remove('enabled');
+  }
+  if (currentQ === questions.length - 1) {
+    nextBtn.innerHTML = 'See My Results ✨';
+  } else {
+    nextBtn.innerHTML = 'Next <span>→</span>';
+  }
+}
+
+/* ============================================
+   TALLY & RESULTS
+============================================ */
+function showResults() {
+  // Tally scores
+  const scores = { Suave: 0, Saucy: 0, Sparky: 0, Vibes: 0 };
+  answers.forEach((ai, qi) => {
+    if (ai !== null) {
+      const persona = questions[qi].answers[ai].persona;
+      scores[persona]++;
+    }
+  });
+
+  // Find winner
+  const winner = Object.entries(scores).sort((a,b) => b[1]-a[1])[0][0];
+  const p = personas[winner];
+
+  // Populate results
+  const hero = document.getElementById('results-hero');
+  hero.className = 'results-hero ' + p.heroClass;
+
+  document.getElementById('result-name').className = 'result-persona-name ' + p.nameColor;
+  document.getElementById('result-name').textContent = winner;
+
+  // Hero image
+  const heroImg = document.getElementById('result-hero-img');
+  heroImg.src = p.image;
+  heroImg.alt = winner;
+  document.getElementById('result-tagline').textContent = p.tagline;
+
+  document.getElementById('result-section-title').textContent = p.sectionTitle;
+  document.getElementById('result-desc').textContent = p.desc;
+
+  document.getElementById('trait-energy-title').textContent = p.energyTitle;
+  document.getElementById('trait-energy').textContent = p.energy;
+  document.getElementById('trait-blind-title').textContent = p.blindTitle;
+  document.getElementById('trait-blind').textContent = p.blind;
+
+  document.getElementById('features-title').textContent = p.featuresTitle;
+
+  const grid = document.getElementById('features-grid');
+  grid.innerHTML = p.features.map(f => `
+    <div class="feature-card">
+      <div class="feature-icon">${f.icon}</div>
+      <div class="feature-body">
+        <p class="feature-name">${f.name}</p>
+        <p class="feature-desc">${f.desc}</p>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('cta-title').textContent = p.ctaTitle;
+  document.getElementById('cta-sub').textContent = p.ctaSub;
+
+  // Show results
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+  window.scrollTo(0,0);
+
+  // Trigger animations
+  setTimeout(() => { hero.classList.add('animate'); }, 100);
+}
+
+function retakeQuiz() {
+  currentQ = 0;
+  answers = new Array(questions.length).fill(null);
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('intro').style.display = 'flex';
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
